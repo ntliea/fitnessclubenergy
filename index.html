@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Спортивный клуб "Энергия" - Главная</title>
+    <style>
+        /* Общие стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Шапка */
+        header {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #fffff;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #ff5e00;
+        }
+        
+        /* Герой секция */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+        
+        .hero-content h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .hero-content p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #ff5e00;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #e05500;
+        }
+        
+        /* О клубе */
+        .about {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 36px;
+            color: #1a1a1a;
+        }
+        
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+            padding-right: 30px;
+        }
+        
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Преимущества */
+        .features {
+            background-color: #f8f8f8;
+            padding: 80px 0;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-item {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .feature-item i {
+            font-size: 40px;
+            color: #ff5e00;
+            margin-bottom: 20px;
+        }
+        
+        /* Тренеры */
+        .trainers {
+            padding: 80px 0;
+        }
+        
+        .trainers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .trainer-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .trainer-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .trainer-info {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        /* Футер */
+        footer {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            color: #ff5e00;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .about-text {
+                padding-right: 0;
+                margin-bottom: 30px;
+            }
+            
+            .hero-content h1 {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">СпортКлуб "Энергия"</div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html" style="color: #ff5e00;">О клубе</a></li>
+                        <li><a href="services.html">Услуги</a></li>
+                        <li><a href="schedule.html">Расписание</a></li>
+                        <li><a href="trainers.html">Тренеры</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Герой секция -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Спортивный клуб "Энергия"</h1>
+                <p>Превращаем мечты в спортивные достижения с 2010 года</p>
+                <a href="contacts.html" class="btn">Записаться на пробный визит</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- О клубе -->
+    <section class="about">
+        <div class="container">
+            <h2 class="section-title">О нашем клубе</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Спортивный клуб "Энергия" был основан в 2010 году с целью создания пространства, где каждый может найти подходящее направление для физического развития и улучшения здоровья.</p>
+                    <p>За годы работы мы помогли тысячам людей изменить свою жизнь к лучшему, обрести прекрасную форму и уверенность в себе.</p>
+                    <p>Наш клуб оснащен современным оборудованием, а команда профессиональных тренеров всегда готова помочь вам достичь поставленных целей.</p>
+                    <p>Мы предлагаем разнообразные программы тренировок для людей любого возраста и уровня подготовки.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="Интерьер спортивного клуба">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Наши преимущества</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <i>🏋️</i>
+                    <h3>Современное оборудование</h3>
+                    <p>Тренажеры последнего поколения от ведущих мировых производителей</p>
+                </div>
+                <div class="feature-item">
+                    <i>👥</i>
+                    <h3>Профессиональные тренеры</h3>
+                    <p>Опытные специалисты с высшим образованием и международными сертификатами</p>
+                </div>
+                <div class="feature-item">
+                    <i>⏰</i>
+                    <h3>Гибкий график</h3>
+                    <p>Работаем с 6:00 до 23:00 без выходных для вашего удобства</p>
+                </div>
+                <div class="feature-item">
+                    <i>💲</i>
+                    <h3>Доступные цены</h3>
+                    <p>Предлагаем различные абонементы и системы скидок для наших клиентов</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>О нас</h3>
+                    <p>Спортивный клуб "Энергия" - это современный фитнес-центр с профессиональным оборудованием и тренерским составом.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>г. Москва, ул. Спортивная, 15</p>
+                    <p>+7 (495) 123-45-67</p>
+                    <p>info@sportenergy.ru</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Часы работы</h3>
+                    <p>Пн-Пт: 6:00 - 23:00</p>
+                    <p>Сб-Вс: 8:00 - 22:00</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Спортивный клуб "Энергия"</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
